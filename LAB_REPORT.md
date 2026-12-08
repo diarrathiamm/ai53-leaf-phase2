@@ -66,15 +66,13 @@ Answer: `/health` confirme que le service répond, mais ne garantit pas que le b
 
 ### Checkpoint 5 · Evidence
 
-Fill each row from its own `summary.json`. Use the file from the CURRENT report for the first row and the file from the SHIFTED report for the second. In both files, `current_mean` is the mean brightness of the batch you checked. Use the exact `score` (p-value) and `threshold` (cutoff). Enter `DRIFT` when `drift_detected` is true and `NO DRIFT` when it is false.
-
 | Batch | Reference mean (`reference_mean`) | Batch mean (`current_mean`) | Method | Score | Threshold | Result (`DRIFT` or `NO DRIFT`) |
 | --- | --- | --- | --- | --- | --- | --- |
-| `CURRENT` | | | | | | |
-| `SHIFTED` | | | | | | |
+| `CURRENT` | 0.4724440528104574 | 0.47574189751633994 | K-S p_value | 0.8079631540901643 | 0.05 | NO DRIFT |
+| `SHIFTED` | 0.4724440528104574 | 0.16466240836601304 | K-S p_value | 1.6911233892144742e-17 | 0.05 | DRIFT |
 
-- Final full test count:
+- Final full test count: 9 passed
 
 ### Question 5 · Explanation
 
-Answer:
+Answer: Le lot CURRENT a une luminosité moyenne proche de la référence et sa p-value (0.808) dépasse le seuil de 0.05 : aucune dérive n’est détectée. Le lot SHIFTED est nettement plus sombre et sa p-value (1.69 × 10⁻¹⁷) est inférieure au seuil : une dérive est détectée. Cela signale un changement des images reçues, mais ne permet pas à lui seul de conclure que la précision du modèle a baissé ; il faudrait des étiquettes réelles pour la mesurer.
