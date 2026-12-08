@@ -76,3 +76,11 @@ Answer: `/health` confirme que le service répond, mais ne garantit pas que le b
 ### Question 5 · Explanation
 
 Answer: Le lot CURRENT a une luminosité moyenne proche de la référence et sa p-value (0.808) dépasse le seuil de 0.05 : aucune dérive n’est détectée. Le lot SHIFTED est nettement plus sombre et sa p-value (1.69 × 10⁻¹⁷) est inférieure au seuil : une dérive est détectée. Cela signale un changement des images reçues, mais ne permet pas à lui seul de conclure que la précision du modèle a baissé ; il faudrait des étiquettes réelles pour la mesurer.
+
+### Team decision
+
+Pour CURRENT, nous choisissons MONITOR : aucune dérive de luminosité n’est détectée (p-value = 0.8079631540901643 > 0.05). Nous continuerons à contrôler les prochains lots.
+
+Pour SHIFTED, nous choisissons REPAIR : la luminosité moyenne chute de 0.4724440528104574 à 0.16466240836601304 et une dérive est détectée (p-value = 1.6911233892144742e-17). Un éclairage insuffisant pourrait expliquer ce changement. Nous vérifierons les conditions de prise de vue et corrigerons l’éclairage avant de recueillir un nouveau lot.
+
+Si des images récemment étiquetées montrent encore une baisse de précision après cette correction, nous comparerons en staging le modèle actuel et l’autre version sur les mêmes images. Nous vérifierons leur précision, leur version via `/ready` et `/predict`, et les tests de l’API. Nous changerons de version si l’autre modèle est meilleur ; sinon, nous envisagerons un réentraînement avec les nouvelles données étiquetées.
