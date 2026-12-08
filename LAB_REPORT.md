@@ -31,38 +31,37 @@ Answer: `/health` indique que le service répond. `/ready` vérifie en plus que 
 
 ### Checkpoint 3 · Evidence
 
-- Local branch:
-- Local commit SHA:
-- Local API test count:
-- Actions run source (`main`, `PULL REQUEST` or `UNAVAILABLE`):
-- Actions run URL:
-- `tests` job status:
-- `docker-build` job status:
-- Container smoke result or first failed CI step:
+Local branch: main
+Local commit SHA: 52695a6bf5bd9315fc41e578546ca38f55234887
+Local API test count: 7 passed
+Actions run source: main
+Actions run URL: https://github.com/diarrathiamm/ai53-leaf-phase2/actions/runs/48062494971
+tests job status: PASS
+docker-build job status: PASS
+Container smoke result: PASS /ready, PASS /health, PASS /predict ; model_version=phase1-reference-v1
 
 For the two job statuses, use `PASS`, `FAIL`, `PENDING`, `SKIPPED`, `CANCELLED` or `UNAVAILABLE`. Use `SKIPPED` when Actions shows that a job was skipped. Use `UNAVAILABLE` for missing CI evidence.
 
 ### Question 3 · Explanation
 
-Answer:
+Answer:Le job tests exécute les 7 tests de l’API. Le job docker-build dépend de sa réussite grâce à needs: tests : il construit ensuite l’image, démarre le conteneur et vérifie /ready, /health et /predict. Les deux jobs ont réussi sur le commit fusionné dans main, ce qui confirme que cette version passe les contrôles CI.
 
 ## Milestone 4 · Verify a staging release
 
 ### Checkpoint 4 · Evidence
 
-- Mode (`RENDER` or `LOCAL`):
-- Target URL:
-- Tested commit SHA:
-- Expected model version from Checkpoint 1:
-- Observed model version from `/ready` (`UNAVAILABLE` if it returned none):
-- Smoke check result (`PASS` or `FAIL`):
-- First error, if any:
-- Earlier Render attempt, if switching to local (URL if available and reason for switching):
+- Mode (`RENDER` or `LOCAL`): LOCAL
+- Target URL: http://127.0.0.1:8000
+- Tested commit SHA: 52695a6bf5bd9315fc41e578546ca38f55234887
+- Expected model version from Checkpoint 1: phase1-reference-v1
+- Observed model version from `/ready` (`UNAVAILABLE` if it returned none): phase1-reference-v1
+- Smoke check result (`PASS` or `FAIL`): PASS — `/ready`, `/health` et `/predict`
+- First error, if any: Aucun
+- Earlier Render attempt, if switching to local (URL if available and reason for switching): Aucun — staging local choisi directement.
 
 ### Question 4 · Explanation
 
-Answer:
-
+Answer: `/health` confirme que le service répond, mais ne garantit pas que le bon modèle est chargé. Je vérifie donc la version renvoyée par `/ready` et `/predict`. Si elle diffère de `phase1-reference-v1`, je ne valide pas cette livraison et je vérifie le modèle et le commit déployés.
 ## Milestone 5 · Compare input distributions
 
 ### Checkpoint 5 · Evidence
