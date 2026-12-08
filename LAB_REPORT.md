@@ -6,25 +6,26 @@ At each milestone, copy the observed results under **Checkpoint**, then answer t
 
 ### Checkpoint 1 · Evidence
 
-- GitHub repository URL:
-- Expected model version:
-- Three class labels:
-- First pushed commit SHA:
+- GitHub repository URL: https://github.com/diarrathiamm/ai53-leaf-phase2
+- Expected model version: `phase1-reference-v1`
+- Three class labels: `angular_leaf_spot`, `bean_rust`, `healthy`
+- First pushed commit SHA: `e60d46c8da762fe56615abb33a5c3df66099a397`
 
 ### Question 1 · Explanation
 
-Answer:
+Answer: The model version identifies the supplied trained model used by the API. The Git SHA identifies the exact snapshot of project files saved in the first commit.
 
 ## Milestone 2 · Serve predictions with FastAPI
 
 ### Checkpoint 2 · Evidence
 
-- Final API test count after TODO 1:
-- Browser prediction JSON for `data/current/leaf-01.jpg` (`UNAVAILABLE` and the error shown if the page gives no prediction):
+- Final API test count after TODO 1: 7 passed
+- Browser prediction JSON for `data/current/leaf-01.jpg`:
+  `{"label":"angular_leaf_spot","confidence":0.5016346573829651,"model_version":"phase1-reference-v1"}`
 
 ### Question 2 · Explanation
 
-Answer:
+Answer: `/health` indique que le service répond. `/ready` vérifie en plus que le modèle est chargé et renvoie sa version. La version dans chaque prédiction permet de savoir quel modèle a produit le résultat.
 
 ## Milestone 3 · Run tests and build in GitHub Actions
 
